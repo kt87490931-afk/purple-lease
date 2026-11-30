@@ -129,6 +129,7 @@ p { margin:0; }
   display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
 .part-body .pprice { font-family: var(--font-mono); font-size:16px; font-weight:800; margin-top:7px; color: var(--navy-900); }
 .part-body .pprice .unit { font-size:11.5px; font-weight:600; color: var(--ink-400); margin-left:2px; }
+.ptags:empty { display: none; }
 .ptags { display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; }
 .ptag { font-size:10.5px; font-weight:700; color: var(--ink-500); background: var(--surface); padding:3px 7px; border-radius:4px; }
 
@@ -386,7 +387,7 @@ p { margin:0; }
           <div class="pname">${escapeHtml(p.category || p.name)}</div>
           ${p.category && p.name ? `<div class="pmeta">부품번호 ${escapeHtml(p.name)}</div>` : ''}
           <div class="pprice${p.priceInquiry ? ' part-price-inquiry' : ''}">${window.PurplePartUtils.formatPrice(p)}</div>
-          <div class="ptags">${(p.tags || []).slice(0,2).map(function (t) { return '<span class="ptag">' + escapeHtml(t) + '</span>'; }).join('')}</div>
+          <div class="ptags">${(p.tags || []).filter(function (tag) { return !/^정품\s*호환$/.test(tag.trim()); }).slice(0,2).map(function (t) { return '<span class="ptag">' + escapeHtml(t) + '</span>'; }).join('')}</div>
         </div>
       </a>`;
     }).join('');
@@ -453,15 +454,12 @@ p { margin:0; }
 <script src="/js/visit-tracker.js"></script>
 
 <link rel="stylesheet" href="/css/site-page-bg.css?v=20260703d">
-<link rel="stylesheet" href="/css/float-consult.css?v=20260708c">
 <script src="/js/category-nav.js?v=20260708h"></script>
 
 <script src="/js/mobile-menu.js?v=20260710b"></script>
-<script src="/js/float-consult.js?v=20260708c"></script>
 <link rel="stylesheet" href="/css/site-footer.css?v=20260710c">
 <script src="/js/site-footer.js?v=20261027privacy"></script>
 
-<script src="/js/floating-quote-banner.js?v=20260812c"></script>
 
 </body>
 </html>
