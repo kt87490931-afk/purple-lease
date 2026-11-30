@@ -118,7 +118,7 @@ p { margin:0; }
 .part-thumb { aspect-ratio:4/3; background: var(--surface-alt); position:relative; overflow:hidden; }
 .part-thumb img { width:100%; height:100%; object-fit:cover; }
 .part-thumb .ph-icon { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
-.part-thumb .brand-chip { position:absolute; top:8px; right:8px; font-size:10.5px; font-weight:700; background: rgba(255,255,255,0.92); color: var(--ink-700); padding:3px 8px; border-radius:5px; }
+.part-thumb .brand-chip { position:absolute; top:8px; left:8px; font-size:10.5px; font-weight:700; background: rgba(255,255,255,0.92); color: var(--ink-700); padding:3px 8px; border-radius:5px; }
 
 .part-body { padding: 11px 12px 13px; }
 .part-body .pname { font-size:13.5px; font-weight:800; color: var(--ink-900); line-height:1.35; margin-bottom:3px;
@@ -384,8 +384,8 @@ p { margin:0; }
           <span class="brand-chip">${escapeHtml(brandLabel(p.brand))}</span>
         </div>
         <div class="part-body">
-          <div class="pname">${escapeHtml(p.category || p.name)}</div>
-          ${p.category && p.name ? `<div class="pmeta">부품번호 ${escapeHtml(p.name)}</div>` : ''}
+          <div class="pname">부품번호 ${escapeHtml(p.category && p.name ? p.name : '-')}</div>
+          <div class="pmeta">${escapeHtml(p.category || p.name)}</div>
           <div class="part-price-row">
             <div class="pprice${p.priceInquiry ? ' part-price-inquiry' : ''}">${window.PurplePartUtils.formatPrice(p)}</div>
             <span class="stock-chip${p.stock==='품절'?' out':''}">${escapeHtml(p.stock)}</span>
