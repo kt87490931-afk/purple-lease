@@ -923,7 +923,7 @@
   }
 
   async function savePart(payload, editingId) {
-    if (!payload.name) throw new Error('부품명을 입력해 주세요.');
+    if (!payload.category) throw new Error('부품명을 입력해 주세요.');
     var priceInquiry = payload.priceInquiry === true;
     if (!priceInquiry && (!Number.isInteger(payload.price) || payload.price < 0 || payload.price > 2147483647)) {
       throw new Error('가격은 0원 이상 2,147,483,647원 이하의 정수로 입력해 주세요.');

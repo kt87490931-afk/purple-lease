@@ -225,8 +225,8 @@ p { margin:0; }
     </div>
 
     <div class="filter-bar">
-      <select id="fCategory"><option value="">분류 전체</option></select>
-      <input type="text" id="fName" placeholder="부품명 검색 (예: 와이퍼)">
+      <select id="fCategory"><option value="">부품명 전체</option></select>
+      <input type="text" id="fName" placeholder="부품명 또는 부품번호 검색">
       <button type="button" class="filter-reset" id="btnReset">초기화</button>
     </div>
 
@@ -336,7 +336,7 @@ p { margin:0; }
     var categories = uniqueSorted(scoped.map(function (p) { return p.category; }));
     var el = document.getElementById('fCategory');
     var prev = el.value;
-    el.innerHTML = '<option value="">분류 전체</option>' +
+    el.innerHTML = '<option value="">부품명 전체</option>' +
       categories.map(function (v) { return '<option value="' + escapeHtml(v) + '">' + escapeHtml(v) + '</option>'; }).join('');
     if (prev && categories.indexOf(prev) >= 0) el.value = prev;
     else el.value = '';
@@ -359,7 +359,7 @@ p { margin:0; }
     var list = partsData.slice();
     if (state.brand !== 'all') list = list.filter(function (p) { return p.brand === state.brand; });
     if (f.category) list = list.filter(function (p) { return p.category === f.category; });
-    if (f.name) list = list.filter(function (p) { return String(p.name || '').toLowerCase().indexOf(f.name) >= 0; });
+    if (f.name) list = list.filter(function (p) { return [p.category, p.name].some(function (value) { return String(value || '').toLowerCase().includes(f.name); }); });
     return sortData(list);
   }
 
@@ -377,14 +377,14 @@ p { margin:0; }
       return `
       <a class="part-card" href="/parts-detail?id=${encodeURIComponent(p.id)}">
         <div class="part-thumb">
-          <img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.category || p.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="ph-icon" style="display:none; position:absolute; inset:0; align-items:center; justify-content:center;">${carIconSvg}</div>
           <span class="stock-chip${p.stock==='품절'?' out':''}">${escapeHtml(p.stock)}</span>
           <span class="brand-chip">${escapeHtml(brandLabel(p.brand))}</span>
         </div>
         <div class="part-body">
-          <div class="pname">${escapeHtml(p.name)}</div>
-          <div class="pmeta">${escapeHtml(p.category)}</div>
+          <div class="pname">${escapeHtml(p.category || p.name)}</div>
+          ${p.category && p.name ? `<div class="pmeta">부품번호 ${escapeHtml(p.name)}</div>` : ''}
           <div class="pprice${p.priceInquiry ? ' part-price-inquiry' : ''}">${window.PurplePartUtils.formatPrice(p)}</div>
           <div class="ptags">${(p.tags || []).slice(0,2).map(function (t) { return '<span class="ptag">' + escapeHtml(t) + '</span>'; }).join('')}</div>
         </div>

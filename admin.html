@@ -826,7 +826,7 @@ body.admin-nav-open { overflow:hidden; }
           <button class="btn btn-primary" id="btnAddPart">+ 부품 등록</button>
         </div>
         <table class="data-table">
-          <thead><tr><th>썸네일</th><th>부품명</th><th>브랜드</th><th>분류</th><th>가격</th><th>재고</th><th></th></tr></thead>
+          <thead><tr><th>썸네일</th><th>부품번호</th><th>브랜드</th><th>부품명</th><th>가격</th><th>재고</th><th></th></tr></thead>
           <tbody id="partsTableBody"></tbody>
         </table>
       </section>
@@ -1467,12 +1467,12 @@ body.admin-nav-open { overflow:hidden; }
   <div class="modal-box">
     <div class="modal-head"><h3 id="modalPartTitle">부품 등록</h3><button class="modal-close" data-close="modalPart">✕</button></div>
     <div class="modal-body">
-      <div class="form-row"><label>부품명</label><input type="text" id="partName" placeholder="예: 모델3/Y 전용 무소음 와이퍼"></div>
+      <div class="form-row"><label for="partName">부품번호</label><input type="text" id="partName" placeholder="예: 1234567-00-A"></div>
       <div class="form-grid-2">
         <div class="form-row"><label>브랜드</label>
           <select id="partBrand"><option value="tesla">테슬라</option><option value="benz">벤츠</option><option value="bmw">BMW</option><option value="audi">아우디</option></select>
         </div>
-        <div class="form-row"><label>분류</label><input type="text" id="partCategory" placeholder="예: 와이퍼, 타이어, 브레이크"><span class="hint">현재는 자유 입력, 추후 카테고리 목록으로 분리 예정</span></div>
+        <div class="form-row"><label for="partCategory">부품명</label><input type="text" id="partCategory" placeholder="예: 모델 Y 프론트 휀더"></div>
       </div>
       <div class="form-row"><label>적용 차종</label><input type="text" id="partCompatible" placeholder="예: 모델Y (전 연식)"></div>
       <div class="form-row"><label>제조/호환</label><input type="text" id="partMaker" placeholder="예: 순정 규격 호환"></div>
@@ -1768,7 +1768,7 @@ body.admin-nav-open { overflow:hidden; }
 <script src="/js/admin-auth.js?v=20260630d"></script>
 <script src="/js/review-topics.js?v=20260930a"></script>
 <script src="/js/paid-transfer-page.js?v=20260721a"></script>
-<script src="/js/admin-api.js?v=20261130-part-price"></script>
+<script src="/js/admin-api.js?v=20261130-part-fields"></script>
 <script src="/js/admin-hero.js?v=20260819a"></script>
 <script src="/js/admin-partners.js?v=20260703a"></script>
 <script src="/js/lease-catalog-map.js"></script>

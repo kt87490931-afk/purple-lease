@@ -555,8 +555,9 @@ p { margin:0; }
   function render() {
     if (!p) { renderNotFound(); return; }
 
-    document.getElementById('crumbName').textContent = p.name;
-    document.title = p.name + ' | 퍼플오토';
+    const partName = p.category || p.name;
+    document.getElementById('crumbName').textContent = partName;
+    document.title = partName + ' | 퍼플오토';
 
     // 갤러리
     renderPhoto();
@@ -575,20 +576,23 @@ p { margin:0; }
     // 부품 정보 표
     document.getElementById('infoTable').innerHTML = `
       <div class="it"><span class="it-label">브랜드</span><span class="it-value">${p.brandLabel}</span></div>
-      <div class="it"><span class="it-label">분류</span><span class="it-value">${p.category}</span></div>
+      <div class="it"><span class="it-label">부품명</span><span class="it-value" id="partInfoName"></span></div>
+      <div class="it"><span class="it-label">부품번호</span><span class="it-value" id="partInfoNumber"></span></div>
       <div class="it"><span class="it-label">적용 차종</span><span class="it-value">${p.compatible}</span></div>
       <div class="it"><span class="it-label">제조/호환</span><span class="it-value">${p.maker}</span></div>
       <div class="it"><span class="it-label">재고 상태</span><span class="it-value">${p.stock}</span></div>
     `;
 
+    document.getElementById('partInfoName').textContent = partName;
+    document.getElementById('partInfoNumber').textContent = p.category && p.name ? p.name : '-';
     document.getElementById('descText').textContent = p.description;
 
     // 사이드
     document.getElementById('statusPill').textContent = p.stock;
     document.getElementById('statusPill').className = 'status-pill ' + (p.stock === '품절' ? 'outstock' : 'instock');
     document.getElementById('brandPill').textContent = p.brandLabel;
-    document.getElementById('partTitle').textContent = p.name;
-    document.getElementById('partMeta').textContent = `${p.brandLabel} · ${p.category}`;
+    document.getElementById('partTitle').textContent = partName;
+    document.getElementById('partMeta').textContent = p.brandLabel;
     document.getElementById('partPrice').innerHTML = `${window.PurplePartUtils.formatPrice(p)}`;
     document.getElementById('partTags').innerHTML = p.tags.map(t => `<span class="ptag">${t}</span>`).join('');
     document.getElementById('mobilePrice').textContent = window.PurplePartUtils.formatPrice(p);
