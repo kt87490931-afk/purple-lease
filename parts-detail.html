@@ -185,6 +185,7 @@ p { margin:0; }
 <link rel="stylesheet" href="/css/mobile-menu.css?v=20260710b">
 <link rel="stylesheet" href="/css/floating-quote-banner.css?v=20260812c">
 <script src="/js/site-visibility.js?v=20261014a"></script>
+<link rel="stylesheet" href="/css/part-price-inquiry.css">
 </head>
 <body>
 
@@ -591,6 +592,8 @@ p { margin:0; }
     document.getElementById('partPrice').innerHTML = `${window.PurplePartUtils.formatPrice(p)}`;
     document.getElementById('partTags').innerHTML = p.tags.map(t => `<span class="ptag">${t}</span>`).join('');
     document.getElementById('mobilePrice').textContent = window.PurplePartUtils.formatPrice(p);
+    document.getElementById('partPrice').classList.toggle('part-price-inquiry', Boolean(p.priceInquiry));
+    document.getElementById('mobilePrice').classList.toggle('part-price-inquiry', Boolean(p.priceInquiry));
 
     if (p.stock === '품절') {
       const consultBtns = [document.getElementById('btnConsult'), document.getElementById('btnConsultMobile')];

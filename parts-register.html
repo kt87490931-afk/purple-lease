@@ -156,6 +156,7 @@ p { margin:0; }
 <link rel="stylesheet" href="/css/mobile-menu.css?v=20260710b">
 <link rel="stylesheet" href="/css/floating-quote-banner.css?v=20260812c">
 <script src="/js/site-visibility.js?v=20261014a"></script>
+<link rel="stylesheet" href="/css/part-price-inquiry.css">
 </head>
 <body>
 
@@ -384,7 +385,7 @@ p { margin:0; }
         <div class="part-body">
           <div class="pname">${escapeHtml(p.name)}</div>
           <div class="pmeta">${escapeHtml(p.category)}</div>
-          <div class="pprice">${window.PurplePartUtils.formatPrice(p)}</div>
+          <div class="pprice${p.priceInquiry ? ' part-price-inquiry' : ''}">${window.PurplePartUtils.formatPrice(p)}</div>
           <div class="ptags">${(p.tags || []).slice(0,2).map(function (t) { return '<span class="ptag">' + escapeHtml(t) + '</span>'; }).join('')}</div>
         </div>
       </a>`;
