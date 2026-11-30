@@ -118,8 +118,6 @@ p { margin:0; }
 .part-thumb { aspect-ratio:4/3; background: var(--surface-alt); position:relative; overflow:hidden; }
 .part-thumb img { width:100%; height:100%; object-fit:cover; }
 .part-thumb .ph-icon { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
-.part-thumb .stock-chip { position:absolute; top:8px; left:8px; font-size:10.5px; font-weight:700; color:#fff; background: rgba(20,20,30,0.62); padding:3px 8px; border-radius:5px; }
-.part-thumb .stock-chip.out { background: rgba(160,40,50,0.75); }
 .part-thumb .brand-chip { position:absolute; top:8px; right:8px; font-size:10.5px; font-weight:700; background: rgba(255,255,255,0.92); color: var(--ink-700); padding:3px 8px; border-radius:5px; }
 
 .part-body { padding: 11px 12px 13px; }
@@ -127,7 +125,10 @@ p { margin:0; }
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:36px; }
 .part-body .pmeta { font-size:11.5px; color: var(--ink-500); line-height:1.4;
   display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
-.part-body .pprice { font-family: var(--font-mono); font-size:16px; font-weight:800; margin-top:7px; color: var(--navy-900); }
+.part-price-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:7px; }
+.part-price-row .stock-chip { font-size:11px; font-weight:800; padding:3px 7px; border-radius:5px; color:#14643a; background:#e8f8ed; }
+.part-price-row .stock-chip.out { color:#9c2936; background:#fdebed; }
+.part-body .pprice { font-family: var(--font-mono); font-size:16px; font-weight:800; color: var(--navy-900); }
 .part-body .pprice .unit { font-size:11.5px; font-weight:600; color: var(--ink-400); margin-left:2px; }
 .ptags:empty { display: none; }
 .ptags { display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; }
@@ -157,7 +158,7 @@ p { margin:0; }
 <link rel="stylesheet" href="/css/mobile-menu.css?v=20260710b">
 <link rel="stylesheet" href="/css/floating-quote-banner.css?v=20260812c">
 <script src="/js/site-visibility.js?v=20261014a"></script>
-<link rel="stylesheet" href="/css/part-price-inquiry.css">
+<link rel="stylesheet" href="/css/part-price-inquiry.css?v=20261130-visible">
 </head>
 <body>
 
@@ -380,13 +381,15 @@ p { margin:0; }
         <div class="part-thumb">
           <img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.category || p.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="ph-icon" style="display:none; position:absolute; inset:0; align-items:center; justify-content:center;">${carIconSvg}</div>
-          <span class="stock-chip${p.stock==='품절'?' out':''}">${escapeHtml(p.stock)}</span>
           <span class="brand-chip">${escapeHtml(brandLabel(p.brand))}</span>
         </div>
         <div class="part-body">
           <div class="pname">${escapeHtml(p.category || p.name)}</div>
           ${p.category && p.name ? `<div class="pmeta">부품번호 ${escapeHtml(p.name)}</div>` : ''}
-          <div class="pprice${p.priceInquiry ? ' part-price-inquiry' : ''}">${window.PurplePartUtils.formatPrice(p)}</div>
+          <div class="part-price-row">
+            <div class="pprice${p.priceInquiry ? ' part-price-inquiry' : ''}">${window.PurplePartUtils.formatPrice(p)}</div>
+            <span class="stock-chip${p.stock==='품절'?' out':''}">${escapeHtml(p.stock)}</span>
+          </div>
           <div class="ptags">${(p.tags || []).filter(function (tag) { return !/^정품\s*호환$/.test(tag.trim()); }).slice(0,2).map(function (t) { return '<span class="ptag">' + escapeHtml(t) + '</span>'; }).join('')}</div>
         </div>
       </a>`;

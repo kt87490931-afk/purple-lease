@@ -1,11 +1,11 @@
 .part-price-inquiry {
   color: #9a1939;
-  animation: part-price-inquiry-rainbow 7s ease-in-out infinite;
+  animation: part-price-inquiry-rainbow 4.2s ease-in-out infinite;
 }
 
 @keyframes part-price-inquiry-rainbow {
   0%, 100% { color: #9a1939; opacity: 1; }
-  7%, 21%, 35%, 50%, 64%, 79%, 93% { opacity: .67; }
+  7%, 21%, 35%, 50%, 64%, 79%, 93% { opacity: .38; }
   14% { color: #9a4100; opacity: 1; }
   28% { color: #766000; opacity: 1; }
   43% { color: #176337; opacity: 1; }
@@ -15,5 +15,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .part-price-inquiry { animation: none; }
+  .part-price-inquiry {
+    animation: none;
+    color: #732c9b;
+    background: linear-gradient(90deg, #9a1939, #925200, #176337, #1759a3, #732c9b);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
