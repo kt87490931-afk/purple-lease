@@ -910,6 +910,7 @@
         category: p.category || r.category,
         name: p.name || r.name,
         price: p.price != null ? p.price : r.price,
+        priceInquiry: p.priceInquiry === true,
         stock: p.stock || r.stock,
         thumb: p.thumb || r.thumb_url,
         compatible: p.compatible || '',
@@ -922,7 +923,11 @@
   }
 
   async function savePart(payload, editingId) {
-    if (!payload.name || isNaN(payload.price)) throw new Error('부품명과 가격은 필수입니다.');
+    if (!payload.name) throw new Error('부품명을 입력해 주세요.');
+    var priceInquiry = payload.priceInquiry === true;
+    if (!priceInquiry && (!Number.isInteger(payload.price) || payload.price < 0 || payload.price > 2147483647)) {
+      throw new Error('가격은 0원 이상 2,147,483,647원 이하의 정수로 입력해 주세요.');
+    }
 
     var Tags = window.PurplePartUtils;
     var listingId = editingId || payload.listingId || await getNextPartListingId();
@@ -938,11 +943,12 @@
       brand: payload.brand,
       category: payload.category || '',
       name: payload.name,
-      price: payload.price,
+      price: priceInquiry ? 0 : payload.price,
       stock: payload.stock || '재고있음',
       thumb_url: photos[0] || payload.thumb || '',
       tags: Tags ? Tags.parseTagsInput(payload.tags) : (payload.tags || []),
       detail_json: {
+        priceInquiry: priceInquiry,
         compatible: payload.compatible || '',
         maker: payload.maker || '',
         description: payload.description || '',

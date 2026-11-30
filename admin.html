@@ -1477,7 +1477,8 @@ body.admin-nav-open { overflow:hidden; }
       <div class="form-row"><label>적용 차종</label><input type="text" id="partCompatible" placeholder="예: 모델Y (전 연식)"></div>
       <div class="form-row"><label>제조/호환</label><input type="text" id="partMaker" placeholder="예: 순정 규격 호환"></div>
       <div class="form-grid-2">
-        <div class="form-row"><label>가격(원)</label><input type="number" id="partPrice" placeholder="89000"></div>
+        <div class="form-row"><label for="partPriceMode">가격 표시</label><select id="partPriceMode"><option value="amount">금액 입력</option><option value="inquiry">상담문의</option></select></div>
+        <div class="form-row" id="partPriceRow"><label for="partPrice">가격(원)</label><input type="number" id="partPrice" min="0" step="1" placeholder="89000"></div>
         <div class="form-row"><label>재고 상태</label>
           <select id="partStock"><option value="재고있음">재고있음</option><option value="품절">품절</option></select>
         </div>
@@ -1760,18 +1761,18 @@ body.admin-nav-open { overflow:hidden; }
 <script src="/js/swautopia-sync.js?v=20260629e"></script>
 <script src="/js/ks-lease-sync.js"></script>
 <script src="/js/purple-image.js?v=20260703a"></script>
-<script src="/js/part-utils.js"></script>
+<script src="/js/part-utils.js?v=20261130-part-price"></script>
 <script src="/js/used-car-filters.js"></script>
 <script src="/js/sitemap-builder.js?v=20261014a"></script>
 <script src="/js/seo-static-meta.js?v=20260627e"></script>
 <script src="/js/admin-auth.js?v=20260630d"></script>
 <script src="/js/review-topics.js?v=20260930a"></script>
 <script src="/js/paid-transfer-page.js?v=20260721a"></script>
-<script src="/js/admin-api.js?v=20261106b"></script>
+<script src="/js/admin-api.js?v=20261130-part-price"></script>
 <script src="/js/admin-hero.js?v=20260819a"></script>
 <script src="/js/admin-partners.js?v=20260703a"></script>
 <script src="/js/lease-catalog-map.js"></script>
-<script src="/js/admin-app.js?v=20261119-parts-label"></script>
+<script src="/js/admin-app.js?v=20261130-part-price"></script>
 <script>
 /* 퍼플오토 어드민 — 견적서 작성 (부품 / 장기렌트·리스) : #panel-estimate 자체 초기화 */
 (function () {

@@ -1946,6 +1946,12 @@
       '</ul>';
   }
 
+  function updatePartPriceField() {
+    var inquiry = document.getElementById('partPriceMode').value === 'inquiry';
+    document.getElementById('partPriceRow').style.display = inquiry ? 'none' : '';
+    document.getElementById('partPrice').disabled = inquiry;
+  }
+
   function renderPartsTable() {
     var body = document.getElementById('partsTableBody');
     document.getElementById('partsCount').textContent = partsData.length;
@@ -1960,7 +1966,7 @@
         '<td class="title-cell">' + p.name + '</td>' +
         '<td>' + escapeAttr(partUtils && typeof partUtils.brandLabel === 'function' ? partUtils.brandLabel(p.brand) : p.brand) + '</td>' +
         '<td>' + p.category + '</td>' +
-        '<td class="num-cell">' + p.price.toLocaleString('ko-KR') + '원</td>' +
+        '<td class="num-cell">' + window.PurplePartUtils.formatPrice(p) + '</td>' +
         '<td><span class="chip ' + (p.stock === '품절' ? 'out' : 'ok') + '">' + p.stock + '</span></td>' +
         '<td class="row-actions"><button class="btn btn-outline btn-sm" data-edit-part="' + p.id + '">수정</button>' +
         '<button class="btn-danger-text" data-del-part="' + p.id + '">삭제</button></td></tr>';
@@ -1983,7 +1989,9 @@
     document.getElementById('partCategory').value = p.category;
     document.getElementById('partCompatible').value = p.compatible || '';
     document.getElementById('partMaker').value = p.maker || '';
-    document.getElementById('partPrice').value = p.price;
+    document.getElementById('partPrice').value = p.priceInquiry ? '' : p.price;
+    document.getElementById('partPriceMode').value = p.priceInquiry ? 'inquiry' : 'amount';
+    updatePartPriceField();
     document.getElementById('partStock').value = p.stock;
     document.getElementById('partPhotos').value = (p.photos && p.photos.length) ? p.photos.join('\n') : (p.thumb || '');
     document.getElementById('partTags').value = (p.tags || []).join(', ');
@@ -3755,6 +3763,7 @@
       renderAiReviewGenLogs();
     });
 
+    document.getElementById('partPriceMode').addEventListener('change', updatePartPriceField);
     document.getElementById('btnAddPart').addEventListener('click', function () {
       editingId = null;
       pendingPartListingId = null;
@@ -3763,19 +3772,23 @@
       document.getElementById('partBrand').value = 'tesla';
       document.getElementById('partStock').value = '재고있음';
       document.getElementById('partPhotosFiles').value = '';
+      document.getElementById('partPriceMode').value = 'amount';
+      updatePartPriceField();
       openModal('modalPart');
     });
     document.getElementById('btnSavePart').addEventListener('click', async function () {
       try {
         var photoFiles = document.getElementById('partPhotosFiles').files;
         var listingId = editingId || pendingPartListingId || null;
+        var priceInput = document.getElementById('partPrice').value;
         await API.savePart({
           name: document.getElementById('partName').value.trim(),
           brand: document.getElementById('partBrand').value,
           category: document.getElementById('partCategory').value.trim(),
           compatible: document.getElementById('partCompatible').value.trim(),
           maker: document.getElementById('partMaker').value.trim(),
-          price: parseInt(document.getElementById('partPrice').value, 10),
+          price: priceInput === '' ? NaN : Number(priceInput),
+          priceInquiry: document.getElementById('partPriceMode').value === 'inquiry',
           stock: document.getElementById('partStock').value,
           photos: parsePartPhotoLines(document.getElementById('partPhotos').value),
           tags: document.getElementById('partTags').value.trim(),

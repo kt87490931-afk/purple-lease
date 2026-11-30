@@ -34,6 +34,10 @@
     return [];
   }
 
+  function formatPrice(part) {
+    return part.priceInquiry ? '상담문의' : (part.price || 0).toLocaleString('ko-KR') + '원';
+  }
+
   function normalizePartRow(row) {
     var r = row || {};
     var dj = r.detail_json || {};
@@ -45,6 +49,7 @@
       category: r.category || '',
       name: r.name || '',
       price: r.price || 0,
+      priceInquiry: dj.priceInquiry === true,
       stock: r.stock || '재고있음',
       thumb: photos[0] || r.thumb_url || '',
       tags: r.tags || [],
@@ -60,6 +65,7 @@
     BRAND_LABELS: BRAND_LABELS,
     brandLabel: brandLabel,
     parseTagsInput: parseTagsInput,
+    formatPrice: formatPrice,
     normalizePartRow: normalizePartRow
   };
 }));

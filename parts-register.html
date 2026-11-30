@@ -284,7 +284,7 @@ p { margin:0; }
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/js/supabase-config.js"></script>
-<script src="/js/part-utils.js"></script>
+<script src="/js/part-utils.js?v=20261130-part-price"></script>
 <script src="/js/supabase-data.js?v=20261106a"></script>
 <script>
   let partsData = [
@@ -309,7 +309,6 @@ p { margin:0; }
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function priceFmt(n) { return (n || 0).toLocaleString('ko-KR') + '원'; }
 
   function brandLabel(slug) {
     if (window.PurplePartUtils) return window.PurplePartUtils.brandLabel(slug);
@@ -385,7 +384,7 @@ p { margin:0; }
         <div class="part-body">
           <div class="pname">${escapeHtml(p.name)}</div>
           <div class="pmeta">${escapeHtml(p.category)}</div>
-          <div class="pprice">${priceFmt(p.price)}</div>
+          <div class="pprice">${window.PurplePartUtils.formatPrice(p)}</div>
           <div class="ptags">${(p.tags || []).slice(0,2).map(function (t) { return '<span class="ptag">' + escapeHtml(t) + '</span>'; }).join('')}</div>
         </div>
       </a>`;
