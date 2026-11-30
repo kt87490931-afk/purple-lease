@@ -14,12 +14,3 @@
   86% { color: #732c9b; opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .part-price-inquiry {
-    animation: none;
-    color: #732c9b;
-    background: linear-gradient(90deg, #9a1939, #925200, #176337, #1759a3, #732c9b);
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-}
