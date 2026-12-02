@@ -92,7 +92,10 @@
     var out = [];
     var start = startIndex || 0;
     var maxAdd = Math.max(0, MAX_PHOTOS_PER_CAR - start);
-    var limited = Array.prototype.slice.call(files, 0, maxAdd);
+    var byFilename = new Intl.Collator('ko', { numeric: true, sensitivity: 'base' });
+    var limited = Array.from(files)
+      .sort(function (a, b) { return byFilename.compare(a.name, b.name); })
+      .slice(0, maxAdd);
     for (var i = 0; i < limited.length; i++) {
       var file = limited[i];
       assertAllowedImage(file);
