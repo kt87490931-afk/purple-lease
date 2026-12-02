@@ -216,12 +216,70 @@
     }
     gallery.innerHTML = photos.map(function (url, i) {
       var classes = 'car-photo-tile' + (selected[i] ? ' selected' : '') + (i === 0 ? ' is-thumb' : '');
-      return '<button type="button" class="' + classes + '" data-car-photo-kind="' + kind + '" data-car-photo-idx="' + i + '" title="' + (i === 0 ? '썸네일 · ' : '') + '클릭하여 선택">' +
-        '<img src="' + escapeAttr(url) + '" alt="사진 ' + (i + 1) + '" loading="lazy" onerror="this.style.opacity=0.25">' +
+      var draggable = kind === 'lt' && photos.length > 1;
+      return '<button type="button" class="' + classes + '" data-car-photo-kind="' + kind + '" data-car-photo-idx="' + i + '"' + (draggable ? ' draggable="true"' : '') + ' title="' + (i === 0 ? '썸네일 · ' : '') + '클릭하여 선택' + (draggable ? ' · 드래그하여 이동' : '') + '">' +
+        '<img src="' + escapeAttr(url) + '" alt="사진 ' + (i + 1) + '" loading="lazy" draggable="false" onerror="this.style.opacity=0.25">' +
         (i === 0 ? '<span class="car-photo-badge">썸네일</span>' : '') +
         '</button>';
     }).join('');
     updateCarPhotosStatus(kind);
+  }
+
+  function bindLeasePhotoReordering(gallery) {
+    var sourceTile = null;
+    var targetTile = null;
+    var tileSelector = '[data-car-photo-kind="lt"][draggable="true"]';
+
+    function setDropTarget(tile) {
+      if (targetTile === tile) return;
+      if (targetTile) targetTile.classList.remove('is-photo-drop-target');
+      targetTile = tile;
+      if (targetTile) targetTile.classList.add('is-photo-drop-target');
+    }
+
+    function finishDrag() {
+      setDropTarget(null);
+      if (sourceTile) sourceTile.classList.remove('is-photo-dragging');
+      sourceTile = null;
+    }
+
+    gallery.addEventListener('dragstart', function (event) {
+      var tile = event.target.closest(tileSelector);
+      if (!tile) return;
+      sourceTile = tile;
+      event.dataTransfer.setData('text/plain', tile.dataset.carPhotoIdx);
+      event.dataTransfer.effectAllowed = 'move';
+      tile.classList.add('is-photo-dragging');
+    });
+    gallery.addEventListener('dragover', function (event) {
+      if (!sourceTile || !gallery.contains(sourceTile)) return;
+      var tile = event.target.closest(tileSelector);
+      setDropTarget(tile === sourceTile ? null : tile);
+      if (!targetTile) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+    });
+    gallery.addEventListener('dragleave', function (event) {
+      if (!gallery.contains(event.relatedTarget)) setDropTarget(null);
+    });
+    gallery.addEventListener('drop', function (event) {
+      var tile = event.target.closest(tileSelector);
+      if (!sourceTile || !gallery.contains(sourceTile) || !tile || tile === sourceTile) return;
+      event.preventDefault();
+      var from = Number(sourceTile.dataset.carPhotoIdx);
+      var to = Number(tile.dataset.carPhotoIdx);
+      var photos = getCarPhotos('lt');
+      var selected = photos.map(function (_url, index) { return carPhotoSelected.lt[index]; });
+      photos.splice(to, 0, photos.splice(from, 1)[0]);
+      selected.splice(to, 0, selected.splice(from, 1)[0]);
+      carPhotoSelected.lt = {};
+      selected.forEach(function (isSelected, index) {
+        if (isSelected) carPhotoSelected.lt[index] = true;
+      });
+      finishDrag();
+      setCarPhotos('lt', photos, { keepSelection: true });
+    });
+    gallery.addEventListener('dragend', finishDrag);
   }
 
   function toggleCarPhotoSelect(kind, idx) {
@@ -3985,6 +4043,7 @@
         showError(err);
       }
     });
+    bindLeasePhotoReordering(document.getElementById('ltPhotoGallery'));
     document.getElementById('btnDeleteLtPhotos') && document.getElementById('btnDeleteLtPhotos').addEventListener('click', function () {
       deleteSelectedCarPhotos('lt');
     });
